@@ -28,22 +28,24 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-Record your plan here before editing code.
+The data and API implementations already pass their individual contract suites. Preserve them while completing the presentation tier in small, test-driven steps.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- **Presentation tier decision:** Keep routing and rendering in React components and use the shared API client with relative `/api` paths. Show accessible loading and error messages and meaningful empty states for each capability.
+- **Logic tier decision:** Keep HTTP routes and status handling in Express, with validation and business logic in services. Return deliberate 4xx responses for invalid inputs and missing references; do not add authentication.
+- **Data tier decision:** Use Mongoose models for users, teams, activities, and workouts. Keep seed data representative and idempotent without deleting unrelated records.
+- **Activity tracking approach:** Validate the activity fields and existing user and team IDs, then store the activity with computed points and an occurrence date. Fetch and render activities in the presentation tier.
+- **Team management approach:** Validate the name, mascot, and member IDs, create teams with their members, and fetch and render the team list.
+- **Leaderboard approach:** Aggregate activity points by team, sort descending, and assign 1-based ranks. Render team names, totals, and ranks.
+- **Workout suggestions approach:** Look up the user by email and use recent activity or their fitness goal to select a matching workout with an explanatory reason. Return 404 for an unknown user and render the suggestions.
 
 ## Test plan
 
-Record the commands you run and what each failure means.
+Run the relevant suite after each small change, then rerun all suites and builds before completing the exercise step. The integration tests use temporary MongoDB instances.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Data tier: `npm run test:data --prefix octofit-tracker/backend` checks model validation and idempotent, non-destructive seeding. Baseline: **5 passed**.
+- API: `npm run test:api --prefix octofit-tracker/backend` checks activities, teams, leaderboard ordering, and user-specific suggestions, including invalid input. Baseline: **4 passed**.
+- Frontend: `npm test --prefix octofit-tracker/frontend` checks API data, user-specific workout requests, and accessible loading, empty, and error states. Baseline: **15 failed** because the capability pages are placeholders.
+- Backend build: `npm run build --prefix octofit-tracker/backend` checks TypeScript. Baseline: **passed**.
+- Frontend build: `npm run build --prefix octofit-tracker/frontend` checks TypeScript and the Vite production build. Baseline: **passed**.
+
+The initial combined backend test run passed the data suite but timed out starting the API suite's temporary MongoDB instance, so the API tests were skipped. The API suite passed when rerun separately; investigate a recurring startup failure as an environment issue rather than an API assertion failure.
