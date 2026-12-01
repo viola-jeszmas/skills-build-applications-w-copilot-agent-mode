@@ -1,10 +1,12 @@
+import { getJson } from '../api/client.js';
 import { useApiData } from '../api/useApiData.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 type Activity = { _id?: string; type: string; minutes: number; points: number };
+const loadActivities = (path: string) => getJson<{ activities: Activity[] }>(path);
 
 export default function Activities() {
-  const state = useApiData<{ activities: Activity[] }>('/api/activities');
+  const state = useApiData('/api/activities', loadActivities);
 
   return <CapabilityCard title="Activities" description="Track student activity minutes and points.">
     {state.status === 'loading' && <p role="status">Loading activities...</p>}

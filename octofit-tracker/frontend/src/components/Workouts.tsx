@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { getJson } from '../api/client.js';
 import { useApiData } from '../api/useApiData.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
@@ -11,12 +12,14 @@ type Suggestion = {
   minutes?: number;
   difficulty?: string;
 };
+const loadSuggestions = (path: string) => getJson<{ suggestions: Suggestion[] }>(path);
 
 export default function Workouts() {
   const [email, setEmail] = useState('mona@example.com');
   const [requestedEmail, setRequestedEmail] = useState(email);
-  const state = useApiData<{ suggestions: Suggestion[] }>(
+  const state = useApiData(
     `/api/workouts/suggestions/${encodeURIComponent(requestedEmail)}`,
+    loadSuggestions,
   );
 
   function submitEmail(event: FormEvent<HTMLFormElement>) {

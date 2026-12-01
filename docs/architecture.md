@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 The data and API implementations already pass their individual contract suites. Preserve them while completing the presentation tier in small, test-driven steps.
 
-- **Presentation tier decision:** Keep routing and rendering in React components and use the shared API client with relative `/api` paths. Show accessible loading and error messages and meaningful empty states for each capability.
-- **Logic tier decision:** Keep HTTP routes and status handling in Express, with validation and business logic in services. Return deliberate 4xx responses for invalid inputs and missing references; do not add authentication.
-- **Data tier decision:** Use Mongoose models for users, teams, activities, and workouts. Keep seed data representative and idempotent without deleting unrelated records.
-- **Activity tracking approach:** Validate the activity fields and existing user and team IDs, then store the activity with computed points and an occurrence date. Fetch and render activities in the presentation tier.
-- **Team management approach:** Validate the name, mascot, and member IDs, create teams with their members, and fetch and render the team list.
-- **Leaderboard approach:** Aggregate activity points by team, sort descending, and assign 1-based ranks. Render team names, totals, and ranks.
-- **Workout suggestions approach:** Look up the user by email and use recent activity or their fitness goal to select a matching workout with an explanatory reason. Return 404 for an unknown user and render the suggestions.
+- Presentation tier decision: Keep routing and rendering in React components and use the shared API client with relative `/api` paths. Show accessible loading and error messages and meaningful empty states for each capability.
+- Logic tier decision: Keep HTTP routes and status handling in Express, with validation and business logic in services. Return deliberate 4xx responses for invalid inputs and missing references; do not add authentication.
+- Data tier decision: Use Mongoose models for users, teams, activities, and workouts. Keep seed data representative and idempotent without deleting unrelated records.
+- Activity tracking approach: Validate the activity fields and existing user and team IDs, then store the activity with computed points and an occurrence date. Fetch and render activities in the presentation tier.
+- Team management approach: Validate the name, mascot, and member IDs, create teams with their members, and fetch and render the team list.
+- Leaderboard approach: Aggregate activity points by team, sort descending, and assign 1-based ranks. Render team names, totals, and ranks.
+- Workout suggestions approach: Look up the user by email and use recent activity or their fitness goal to select a matching workout with an explanatory reason. Return 404 for an unknown user and render the suggestions.
 
 ## Test plan
 
